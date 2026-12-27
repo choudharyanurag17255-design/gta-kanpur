@@ -1,0 +1,161 @@
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body.game-body {
+  margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+  background: #08080b; color: #f7f7f9;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none; touch-action: none;
+}
+.game-container, .fallback-canvas { position: fixed; inset: 0; width: 100%; height: 100dvh; display: block; }
+
+.start-overlay {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px;
+  background: linear-gradient(180deg, rgba(8,8,11,.78), rgba(8,8,11,.94)),
+              url("../assets/img/shots/app01.jpg") center/cover no-repeat;
+}
+.start-card {
+  width: min(440px, 100%); text-align: center; padding: 28px 22px; border-radius: 22px;
+  background: rgba(14, 15, 20, 0.88); border: 1px solid rgba(245, 158, 11, 0.35);
+  backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+.start-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 0.7rem; font-weight: 800;
+  letter-spacing: 0.14em; color: #fde047; background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45); margin-bottom: 10px;
+}
+.start-logo { margin: 0 0 6px; font-size: 2.6rem; font-weight: 900; letter-spacing: 0.04em; line-height: 1; }
+.start-logo span { color: #f59e0b; }
+.start-sub { margin: 0 0 18px; color: #b9c5e3; font-size: 0.88rem; }
+
+.mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.mode-pill {
+  display: grid; gap: 4px; text-align: left; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 8px 10px; font-size: 0.78rem; color: #aebad6;
+}
+.mode-pill.full { width: 100%; }
+.mode-pill select {
+  background: #0d0e14; color: #fff; border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px; padding: 6px 8px; font-size: 0.86rem; font-weight: 600;
+}
+.start-btn {
+  width: 100%; border: none; border-radius: 14px; padding: 14px 20px;
+  background: linear-gradient(135deg, #ea580c, #f59e0b); color: #0b0b0e;
+  font-weight: 900; font-size: 1rem; letter-spacing: 0.08em; cursor: pointer;
+  box-shadow: 0 12px 26px rgba(234, 88, 12, 0.42);
+}
+.load-status { margin: 12px 0 8px; color: #10b981; font-size: 0.84rem; min-height: 1.2em; }
+.back-home { color: #aebad6; text-decoration: none; font-size: 0.86rem; }
+
+.hud { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+.hud-top {
+  position: absolute; top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right));
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.minimap-wrap { pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+#minimap {
+  width: 112px; height: 112px; border-radius: 14px;
+  border: 2px solid rgba(245, 158, 11, 0.78); background: rgba(8, 10, 16, 0.88);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+.zone-label {
+  font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  background: rgba(8, 10, 16, 0.85); border: 1px solid rgba(255,255,255,0.14); white-space: nowrap;
+}
+.mission-banner {
+  max-width: 340px; padding: 8px 14px; border-radius: 12px;
+  background: rgba(8, 10, 16, 0.78); border: 1px solid rgba(255,255,255,0.16);
+  text-align: center; font-size: 0.82rem;
+}
+#missionTitle { font-weight: 800; color: #fbbf24; }
+#missionSub { color: #d1dbf2; font-size: 0.74rem; margin-top: 2px; }
+
+.hud-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.cash-pill {
+  padding: 5px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(16, 185, 129, 0.6); font-weight: 800; font-size: 0.96rem; color: #6ee7b7;
+}
+.stars-pill {
+  padding: 3px 10px; border-radius: 10px; background: rgba(8, 10, 16, 0.8);
+  border: 1px solid rgba(255,255,255,0.16); letter-spacing: 2px; font-size: 0.96rem; color: #fbbf24;
+}
+.stars-pill.alert { animation: flashPolice 0.5s infinite alternate; }
+@keyframes flashPolice {
+  from { border-color: #2563eb; box-shadow: 0 0 14px rgba(37, 99, 235, 0.8); }
+  to { border-color: #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.9); }
+}
+.quick-bar { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; max-width: 260px; }
+.hud-btn {
+  padding: 6px 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(10, 12, 18, 0.85); color: #fff; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+}
+.hud-btn.active { background: #ea580c; border-color: #fde047; }
+
+.hud-info {
+  position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px;
+  background: rgba(8, 10, 16, 0.8); border: 1px solid rgba(255,255,255,0.14);
+}
+.speed-box { text-align: center; min-width: 50px; }
+.speed-box strong { display: block; font-size: 1.55rem; line-height: 1; color: #fbbf24; }
+.speed-box span { font-size: 0.7rem; color: #aebad6; }
+.info-stack { font-size: 0.76rem; color: #dce4f7; line-height: 1.3; }
+.engine-chip { color: #10b981; font-weight: 700; font-size: 0.7rem; }
+
+.game-toast {
+  position: absolute; top: 96px; left: 50%; transform: translateX(-50%);
+  padding: 8px 16px; border-radius: 999px; background: rgba(8, 10, 16, 0.92);
+  border: 1px solid #f59e0b; color: #fff; font-weight: 700; font-size: 0.84rem; white-space: nowrap; z-index: 25;
+}
+
+.touch-controls {
+  position: absolute; left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+}
+.touch-controls.is-hidden { display: none; }
+.touch-left, .touch-right { pointer-events: auto; display: flex; flex-direction: column; gap: 10px; }
+.touch-left { flex-direction: row; align-items: flex-end; margin-bottom: 68px; }
+.t-row { display: flex; gap: 10px; justify-content: flex-end; }
+.t-btn {
+  border: 2px solid rgba(255,255,255,0.28); border-radius: 16px; background: rgba(10, 12, 18, 0.65);
+  backdrop-filter: blur(6px); color: #fff; font-weight: 800; touch-action: none; cursor: pointer;
+}
+.t-btn.pressed { transform: scale(0.94); background: rgba(234, 88, 12, 0.85); border-color: #fde047; }
+.t-steer { width: 68px; height: 64px; font-size: 1.5rem; }
+.t-pedal { width: 72px; height: 74px; font-size: 0.86rem; }
+.t-gas { background: rgba(16, 185, 129, 0.28); border-color: rgba(16, 185, 129, 0.72); }
+.t-brake { background: rgba(239, 68, 68, 0.28); border-color: rgba(239, 68, 68, 0.72); }
+.t-sm { width: 72px; height: 42px; font-size: 0.72rem; }
+.t-boost { background: rgba(245, 158, 11, 0.26); border-color: rgba(245, 158, 11, 0.72); }
+
+.pause-modal {
+  position: fixed; inset: 0; z-index: 50; background: rgba(4, 5, 10, 0.8);
+  backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px;
+}
+.pause-card {
+  width: min(360px, 100%); padding: 24px; border-radius: 20px; background: #101218;
+  border: 1px solid rgba(255,255,255,0.16); text-align: center;
+}
+.pause-card h2 { margin: 0 0 6px; }
+.pause-stats { color: #10b981; font-size: 0.88rem; margin-bottom: 16px; }
+.pause-controls { display: grid; gap: 9px; }
+.p-btn {
+  padding: 11px 14px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06); color: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+}
+.link-btn { text-decoration: none; display: block; color: #fbbf24; }
+
+@media (max-width: 720px) {
+  #minimap { width: 90px; height: 90px; }
+  .mission-banner { display: none; }
+  .hud-info { bottom: auto; top: 122px; left: max(10px, env(safe-area-inset-left)); padding: 5px 9px; }
+  .speed-box strong { font-size: 1.2rem; }
+  .touch-left { margin-bottom: 6px; }
+  .t-steer { width: 64px; height: 64px; }
+  .t-pedal { width: 66px; height: 66px; }
+  .t-sm { width: 66px; height: 40px; }
+}
+@media (min-width: 960px) and (pointer: fine) {
+  .touch-controls { opacity: 0.25; }
+  .touch-controls:hover { opacity: 0.9; }
+}
