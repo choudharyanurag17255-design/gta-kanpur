@@ -1,0 +1,18 @@
+{
+  "name": "GTA Kanpur — Open World",
+  "short_name": "GTA Kanpur",
+  "description": "Play realistic open-world Kanpur driving directly in your browser on any device.",
+  "start_url": "./play.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#08080b",
+  "theme_color": "#08080b",
+  "icons": [
+    {
+      "src": "assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
