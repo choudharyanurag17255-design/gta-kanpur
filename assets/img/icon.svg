@@ -1,1 +1,18 @@
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GTA Kanpur icon">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18120c" />
+      <stop offset="55%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g1)" />
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="#0d0e13" stroke="#f59e0b" stroke-width="3" />
+  <path d="M44 118 L58 68 L70 68 L84 118 Z" fill="#1e222c" />
+  <rect x="62" y="76" width="4" height="12" rx="1" fill="#facc15" />
+  <rect x="61" y="98" width="6" height="14" rx="1" fill="#facc15" />
+  <text x="64" y="45" font-family="Impact, Arial Black, sans-serif" font-size="34" fill="#fbbf24" text-anchor="middle" letter-spacing="1">GTA</text>
+  <text x="64" y="66" font-family="Arial Black, sans-serif" font-size="16" fill="#f8fafc" text-anchor="middle" letter-spacing="1">KANPUR</text>
+  <rect x="34" y="74" width="60" height="18" rx="4" fill="#facc15" stroke="#0d0e13" stroke-width="2" />
+  <text x="64" y="87" font-family="Arial, sans-serif" font-weight="900" font-size="10" fill="#0d0e13" text-anchor="middle">UP 78</text>
+</svg>
