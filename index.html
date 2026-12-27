@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- ============================================================
+       GTA KANPUR — UP-78 OPEN WORLD (unofficial fan-made project)
+       ------------------------------------------------------------
+
+>>>>>>> YOUR QUICK-EDIT CHECKLIST <<<<<<<
+1. Game URL        -> play.html (launches instantly in browser on all devices)
+2. Gameplay video  -> js/main.js -> CONFIG.trailerUrl
+3. Real captures   -> Drop realistic screenshots into assets/img/shots/app01.jpg–app07.jpg
+4. Characters      -> Replace assets/img/char-raghav.svg & char-kavya.svg (or .png/.webp)
+5. PWA icons       -> assets/img/icon.svg (update manifest.json if changed)
+6. Optional ads    -> Paste your own AdSense script below only after site goes live
+       ============================================================ -->
+
+  <title>GTA KANPUR — Realistic Open World | Play Live on Any Device</title>
+  <meta name="description" content="Play GTA KANPUR live in your browser on Android, iPhone, tablet, or laptop. Drive UP-78 SUVs, scooters & e-rickshaws across Barra 2, Govind Nagar, Z Square, Kanpur Central, and Ganga Barrage. Zero download wait." />
+  <meta name="theme-color" content="#0b0616" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GTA Kanpur" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/img/icon.svg" />
+  <link rel="preload" as="image" href="assets/img/shots/app01.jpg" />
+
+  <!-- Social sharing (update og:url & og:image with full URL after deploying) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GTA KANPUR — UP-78 OPEN WORLD" />
+  <meta property="og:description" content="Realistic open-world Kanpur driving, UP-112 chases, Ganga Barrage night sprints & missions. Live right now on mobile, tablet & laptop — zero APK needed." />
+  <meta property="og:image" content="assets/img/shots/app01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="is-preloading">
+
+  <!-- ==================== PRELOADER ==================== -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pl-inner">
+      <p class="pl-kicker">UP-78 · REALISTIC OPEN WORLD · LIVE NOW</p>
+      <h2 class="pl-logo" id="plLogo">GTA&nbsp;KANPUR</h2>
+      <div class="pl-bar"><span id="plBarFill"></span></div>
+      <p class="pl-status"><span id="plStatusTxt">LOADING KANPUR STREETS &amp; TRAFFIC…</span>&nbsp;<span id="plPct">0%</span></p>
+      <p class="pl-tip" id="plTip">TIP: KEEP LEFT ON GOVIND NAGAR CROSSINGS — UP-112 WATCHES EVERYTHING.</p>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#home" class="brand js-anchor" data-target="#home">
+        <img src="assets/img/icon.svg" alt="GTA Kanpur icon" class="brand-icon" />
+        <span class="brand-txt">GTA<b>KANPUR</b></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
+        <a href="#kanpur" class="js-anchor" data-target="#kanpur">KANPUR</a>
+        <a href="#legends" class="js-anchor" data-target="#legends">CREW</a>
+        <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
+        <a href="#download" class="js-anchor nav-cta" data-target="#download">PLAY NOW</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-timer" title="Play instantly in any modern browser">
+          <span>STATUS</span><b id="navTimer">LIVE · v1.0</b>
+        </div>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    <nav class="mmenu-links">
+      <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
+      <a href="#kanpur" class="js-anchor" data-target="#kanpur">KANPUR</a>
+      <a href="#legends" class="js-anchor" data-target="#legends">CREW</a>
+      <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
+      <a href="play.html" class="accent">PLAY LIVE NOW</a>
+    </nav>
+    <p class="mmenu-foot">UP-78 · ALL DEVICES · FREE FOREVER</p>
+  </div>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg" data-hero-bg>
+        <img class="hero-still" src="assets/img/shots/app01.jpg" alt="GTA KANPUR Barra Chowk realistic street scene at dusk" fetchpriority="high" />
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-glow" id="heroGlow"></div>
+
+      <div class="hero-content container">
+        <p class="hero-eyebrow" data-reveal>BARRA 2 · Z SQUARE · GANGA BARRAGE · LIVE NOW</p>
+
+        <h1 class="hero-title" id="heroTitle" data-split>GTA KANPUR</h1>
+        <p class="hero-sub" data-reveal>UP-78&nbsp;OPEN&nbsp;WORLD&nbsp;EDITION</p>
+
+        <p class="hero-tag" data-reveal><span class="grad-text">REAL STREETS. ZERO DOWNLOAD. PLAY ANYWHERE.</span></p>
+
+        <div class="hero-cta" data-reveal>
+          <a href="play.html" class="btn btn-primary js-play-btn">
+            <span class="btn-fill"></span><span class="btn-label">PLAY LIVE NOW</span>
+          </a>
+          <button type="button" class="btn btn-ghost js-trailer-btn" data-toast="🎬 Gameplay reel link jald add hoga — tab tak seedha Play Live Now dabao!">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            WATCH GAMEPLAY
+          </button>
+        </div>
+
+        <!-- Live Launch Status Strip (replaces Coming Soon countdown) -->
+        <div class="countdown" data-reveal aria-label="Live game status">
+          <p class="cd-head">STATUS: <span class="grad-text">LIVE ON ALL DEVICES</span> <span style="opacity:.78;font-size:.85em">(ANDROID · iPHONE · TABLET · PC)</span></p>
+          <div class="cd-grid">
+            <div class="cd-cell"><b id="cdDays">06</b><span>ZONES</span></div>
+            <i>·</i>
+            <div class="cd-cell"><b id="cdHours">UP78</b><span>RIDES</span></div>
+            <i>·</i>
+            <div class="cd-cell"><b id="cdMins">5★</b><span>CHASE</span></div>
+            <i>·</i>
+            <div class="cd-cell"><b id="cdSecs">₹0</b><span>FREE</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="hf-meta">BROWSER + PWA · MOBILE &amp; PC · FREE</span>
+        <span class="hf-scroll">SCROLL TO ENTER KANPUR<span class="hf-line"></span></span>
+        <span class="hf-meta">UNOFFICIAL FAN PROJECT</span>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE ==================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>WELCOME TO KANPUR<i>✦</i>UP-78 REALISTIC STREETS<i>✦</i>GANGA BARRAGE NIGHT SPRINT<i>✦</i>LEFT-SIDE INDIAN TRAFFIC<i>✦</i>BARRA 2 TO Z SQUARE<i>✦</i>UP-112 INTERCEPTOR CHASE<i>✦</i>NO APK NEEDED<i>✦</i>PLAY ON ANY DEVICE<i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- ==================== ABOUT / THE GAME ==================== -->
+    <section class="section about" id="game">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER ONE — THE GAME</p>
+        <h2 class="sec-title" data-split>BUILT FOR REALISM.<br /><span class="grad-text">LIVE ON EVERY SCREEN.</span></h2>
+
+        <div class="about-grid">
+          <div class="about-lede" data-reveal>
+            <p class="lede-big">
+              Kanpur, Uttar Pradesh. <b>Six districts.</b> Realistic lighting. One link:
+              <em>tap Play and hit the road right now.</em>
+            </p>
+            <p>
+              An unofficial, grounded open-world driving experience built around the real feel of Kanpur —
+              weathered asphalt, warm sodium streetlights, left-side Indian traffic, chai-samosa stalls,
+              overhead flyovers, and long riverside stretches across Ganga Barrage.
+            </p>
+            <p>
+              No waiting for a Play Store listing and no risky APK files. It opens straight in Chrome,
+              Safari, or Edge on Android, iPhone, tablets, and laptops, with automatic graphics scaling
+              and a smooth fallback mode so low-spec devices keep running without a black screen.
+            </p>
+          </div>
+
+          <!-- Live game stat counters -->
+          <div class="stats-grid">
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="6" data-pad="2">00</span></b>
+              <span>KANPUR DISTRICTS<br />SEAMLESS MAP</span>
+            </div>
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="100" data-suffix="%">0%</span></b>
+              <span>FREE TO PLAY<br />NO SIGNUP REQUIRED</span>
+            </div>
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="5" data-suffix="★">0★</span></b>
+              <span>UP-112 WANTED<br />PURSUIT LEVELS</span>
+            </div>
+            <div class="stat" data-reveal>
+              <b><span class="grad-text" data-count="0" data-suffix=" MB">0 MB</span></b>
+              <span>FORCED DOWNLOAD<br />INSTANT WEB LAUNCH</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gameplay feature cards -->
+        <div class="features-head" data-reveal>
+          <h3>DRIVING, TRAFFIC &amp; CITY SYSTEMS</h3>
+          <span class="fh-line"></span>
+        </div>
+
+        <div class="feature-grid">
+          <article class="f-card" data-reveal>
+            <span class="f-num">01</span>
+            <h4>UP-78 VEHICLE GARAGE</h4>
+            <p>Switch seamlessly between a black UP-78 SUV with VIP beacon, nimble city scooter, Vikram tempo/e-rickshaw, and sport bike — tuned with realistic grip, drifting, and headlights.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">02</span>
+            <h4>5-STAR UP-112 PURSUIT</h4>
+            <p>Reckless collisions trigger escalating police response: local patrols, fast UP-112 Bolero interceptors, flanking chases, and roadblocks across major chowks.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">03</span>
+            <h4>LEFT-SIDE TRAFFIC AI</h4>
+            <p>Shared Indian lanes with autos, tempos, bikes, and sedans flowing across crossings, roundabouts, and flyovers — plus dual-tone horns to clear your way.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">04</span>
+            <h4>DYNAMIC DAY, SUNSET &amp; NIGHT</h4>
+            <p>Switch lighting anytime between harsh midday glare, golden Ganga Barrage sunsets, and wet-asphalt neon reflections across Mall Road and Z Square.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">05</span>
+            <h4>MISSIONS &amp; SAFEHOUSE GARAGE</h4>
+            <p>Run timed deliveries through Govind Nagar, nail checkpoint sprints along Ganga Barrage, and duck into the Barra 2 paint garage to clear your wanted stars.</p>
+          </article>
+          <article class="f-card" data-reveal>
+            <span class="f-num">06</span>
+            <h4>ADAPTIVE ALL-DEVICE ENGINE</h4>
+            <p>Auto, Low, Medium, and High 3D graphics presets with fog culling, DPR capping, touch steering for phones, keyboard controls for PC, and a 2D Lite fallback.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPLORE KANPUR ==================== -->
+    <section class="section explore" id="kanpur">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER TWO — THE MAP</p>
+        <h2 class="sec-title" data-split>EXPLORE <span class="grad-text">KANPUR</span></h2>
+        <p class="sec-sub" data-reveal>Six real zones. Left-side traffic. Endless night runs.</p>
+
+        <div class="loc-list">
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">01</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app01.jpg" alt="Barra 2 and Yadav Market streets in GTA KANPUR" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>BARRA 2 &amp; YADAV MARKET</h3>
+              <p>Your starting turf in South Kanpur — dense shutters, chai stalls, glowing market boards, narrow escape lanes, and the safe paint garage right off the main road.</p>
+              <div class="loc-tags"><span>SAFEHOUSE ZONE</span><span>GARAGE ACCESS</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">02</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app02.jpg" alt="Govind Nagar busy market road in GTA KANPUR" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>GOVIND NAGAR</h3>
+              <p>Tight two-way stretches packed with tempos, e-rickshaws, and market shoppers. Thread the needle through left-side traffic on timed express delivery runs.</p>
+              <div class="loc-tags"><span>MARKET BELT</span><span>HEAVY TRAFFIC</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">03</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app03.jpg" alt="Z Square and Mall Road night strip in GTA KANPUR" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>Z SQUARE &amp; MALL ROAD</h3>
+              <p>Wide commercial boulevard lined with lit glass facades, towering hoardings, and clean asphalt curves that shine brightest after sunset in Night Mode.</p>
+              <div class="loc-tags"><span>NIGHT HUB</span><span>HIGH SPEED</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">04</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app04.jpg" alt="Ganga Barrage riverside highway at sunset in GTA KANPUR" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>GANGA BARRAGE &amp; ATAL GHAT</h3>
+              <p>Long riverside highway overlooking the Ganga with concrete barriers, golden evening reflections, ramp jumps, and wide drift lines built for midnight sprints.</p>
+              <div class="loc-tags"><span>DRIFT STRIP</span><span>STUNT RAMPS</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">05</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app05.jpg" alt="Kanpur Central flyover and station plaza in GTA KANPUR" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>KANPUR CENTRAL</h3>
+              <p>Flyover shadows, auto stands, concrete pillars, and high-pressure intersections. One wrong turn here and two UP-112 cruisers box you in fast.</p>
+              <div class="loc-tags"><span>TRANSIT HUB</span><span>HIGH HEAT</span></div>
+            </div>
+          </article>
+
+          <article class="loc-row" data-reveal>
+            <span class="loc-index" aria-hidden="true">06</span>
+            <figure class="loc-media" data-parallax><img src="assets/img/shots/app06.jpg" alt="Kalyanpur University Road stretch in GTA KANPUR" loading="lazy" /></figure>
+            <div class="loc-info">
+              <h3>KALYANPUR &amp; UNIVERSITY ROAD</h3>
+              <p>Tree-lined avenues, coaching signboards, buzzing commuter scooters, and long straightaways linking directly toward the outer bypass corridor.</p>
+              <div class="loc-tags"><span>CAMPUS BELT</span><span>BIKE SHORTCUTS</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERLUDE ==================== -->
+    <section class="interlude" aria-label="From the streets of Kanpur">
+      <figure class="loc-media" data-parallax style="position:absolute;inset:0;border:0;border-radius:0;">
+        <img src="assets/img/shots/app04.jpg" alt="Ganga Barrage dusk horizon in GTA KANPUR" loading="lazy" />
+      </figure>
+      <div class="interlude-copy">
+        <p>&ldquo;HAR RAASTA BHAU,<br />GANGA BARRAGE PE MILTA HAI&rdquo;</p>
+        <span>SOUTH KANPUR · NIGHT SPRINT DIVISION</span>
+      </div>
+    </section>
+
+    <!-- ==================== CREW / CHARACTERS ==================== -->
+    <section class="section legends" id="legends">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER THREE — THE CREW</p>
+        <h2 class="sec-title" data-split>MEET THE <span class="grad-text">CREW</span></h2>
+
+        <div class="legend-grid">
+          <article class="lg-card" data-reveal>
+            <figure class="lg-portrait"><img src="assets/img/char-raghav.svg" alt="Raghav — Street Tactician" loading="lazy" /></figure>
+            <div class="lg-body">
+              <p class="lg-class">SOUTH KANPUR · BARRA BYPASS · UP-78</p>
+              <h3>RAGHAV</h3>
+              <p class="lg-role grad-text">THE STREET TACTICIAN</p>
+              <p class="lg-bio">Raised between Yadav Market and the bypass flyover. Knows every narrow shortcut to shake off a 3-star pursuit on a scooter, and never backs down from a midnight Barrage checkpoint run.</p>
+              <div class="lg-bars">
+                <div class="bar"><span>DRIVING</span><i><b data-bar="95"></b></i><em>95</em></div>
+                <div class="bar"><span>DRIFT</span><i><b data-bar="92"></b></i><em>92</em></div>
+                <div class="bar"><span>EVASION</span><i><b data-bar="88"></b></i><em>88</em></div>
+                <div class="bar"><span>BHAUKAL</span><i><b data-bar="96"></b></i><em>96</em></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="lg-card flip" data-reveal>
+            <figure class="lg-portrait"><img src="assets/img/char-kavya.svg" alt="Kavya — Route & Comms Lead" loading="lazy" /></figure>
+            <div class="lg-body">
+              <p class="lg-class">CIVIL LINES · COMMS &amp; DISPATCH</p>
+              <h3>KAVYA</h3>
+              <p class="lg-role grad-text">THE ROUTE BOSS</p>
+              <p class="lg-bio">Tracks live crossings, police scanner chatter, and delivery drop windows across the city. Calm under sirens, sharp on map routes, and the mind behind every clean midnight getaway.</p>
+              <div class="lg-bars">
+                <div class="bar"><span>DRIVING</span><i><b data-bar="90"></b></i><em>90</em></div>
+                <div class="bar"><span>STEALTH</span><i><b data-bar="94"></b></i><em>94</em></div>
+                <div class="bar"><span>STRATEGY</span><i><b data-bar="96"></b></i><em>96</em></div>
+                <div class="bar"><span>BHAUKAL</span><i><b data-bar="91"></b></i><em>91</em></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <blockquote class="quote-strip" data-reveal>
+          <p>"CHAL BHAU, GANGA BARRAGE CHALEIN?"</p>
+          <cite>— OVERHEARD NEAR BARRA CHOWK, EVERY EVENING AT SUNSET</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ==================== MEDIA ==================== -->
+    <section class="section media" id="media">
+      <div class="container">
+        <p class="sec-kicker" data-reveal>CHAPTER FOUR — CAPTURES</p>
+        <h2 class="sec-title" data-split>STREETS FROM <span class="grad-text">UP-78</span></h2>
+
+        <div class="shots-grid">
+          <figure class="shot" data-reveal><img src="assets/img/shots/app01.jpg" alt="GTA KANPUR Barra Chowk and Bypass" loading="lazy" /><figcaption>CAPTURE 01 &#183; BARRA CHOWK</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app02.jpg" alt="GTA KANPUR Govind Nagar traffic" loading="lazy" /><figcaption>CAPTURE 02 &#183; GOVIND NAGAR</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app03.jpg" alt="GTA KANPUR Mall Road and Z Square" loading="lazy" /><figcaption>CAPTURE 03 &#183; Z SQUARE NIGHT</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app04.jpg" alt="GTA KANPUR Ganga Barrage sunset highway" loading="lazy" /><figcaption>CAPTURE 04 &#183; GANGA BARRAGE</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app05.jpg" alt="GTA KANPUR Central flyover" loading="lazy" /><figcaption>CAPTURE 05 &#183; KANPUR CENTRAL</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app06.jpg" alt="GTA KANPUR Kalyanpur University Road" loading="lazy" /><figcaption>CAPTURE 06 &#183; KALYANPUR ROAD</figcaption></figure>
+          <figure class="shot" data-reveal><img src="assets/img/shots/app07.jpg" alt="GTA KANPUR UP-112 midnight chase" loading="lazy" /><figcaption>CAPTURE 07 &#183; UP-112 CHASE</figcaption></figure>
+        </div>
+
+        <div class="trailer-wrap" data-reveal>
+          <div class="trailer-frame">
+            <img src="assets/img/shots/app07.jpg" alt="GTA KANPUR live gameplay capture — UP-112 chase" class="trailer-poster" loading="lazy" />
+            <button type="button" class="trailer-play js-trailer-btn" aria-label="Watch gameplay"
+                    data-toast="🎬 Video reel jaldi update hoga — neeche Play Live Now se game abhi khelo!">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+          <p class="trailer-cap">GAMEPLAY SHOWCASE — DROP IN LIVE BELOW, NO TRAILER WAIT REQUIRED.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAUNCH / PLAY NOW ==================== -->
+    <section class="section download" id="download">
+      <div class="dl-glow" aria-hidden="true"></div>
+      <div class="container dl-container">
+        <p class="sec-kicker center" data-reveal>FINAL CHAPTER — PLAY NOW</p>
+        <h2 class="sec-title center" data-split>ENTER <span class="grad-text">KANPUR</span></h2>
+
+        <div class="dl-card" data-reveal>
+          <div class="dl-main">
+            <img src="assets/img/icon.svg" alt="GTA Kanpur app icon" class="dl-icon" />
+            <div class="dl-id">
+              <h3>GTA KANPUR<small>UP-78 OPEN WORLD</small></h3>
+              <p class="dl-file">Web + Installable PWA · Live Now</p>
+            </div>
+            <ul class="dl-specs">
+              <li><b>VERSION</b><span>1.0 · LIVE LAUNCH</span></li>
+              <li><b>SIZE</b><span>~0 MB (INSTANT PLAY)</span></li>
+              <li><b>COMPATIBLE</b><span>ANDROID · iOS · TABLET · PC</span></li>
+              <li><b>PRICE</b><span>FREE · ₹0 · NO WAIT</span></li>
+            </ul>
+          </div>
+
+          <div class="dl-actions">
+            <a href="play.html" class="btn btn-primary btn-xl js-play-btn">
+              <span class="btn-fill"></span>
+              <span class="btn-label">PLAY LIVE NOW</span>
+              <span class="btn-lock">● INSTANT BROWSER LAUNCH — NO PLAY STORE WAIT</span>
+            </a>
+
+            <button type="button" class="btn btn-ghost js-install-btn" id="installBtn">
+              INSTALL AS APP (ADD TO HOME SCREEN)
+            </button>
+
+            <p class="dl-micro">
+              DIRECT MODES:
+              <a href="play.html?quality=low">LOW-SPEC MOBILE</a> ·
+              <a href="play.html?quality=high">HIGH QUALITY PC</a> ·
+              <a href="play.html?mode=2d">2D LITE FALLBACK</a>
+            </p>
+
+            <ol class="dl-steps">
+              <li><b>1.</b> Tap Play Live Now above (works in Chrome, Safari, Edge).</li>
+              <li><b>2.</b> Optional: Install to Home Screen for full-screen app icon &amp; offline caching.</li>
+              <li><b>3.</b> Rotate phone sideways (Landscape) for the widest road view &amp; touch HUD.</li>
+            </ol>
+          </div>
+
+          <!-- Device compatibility readout (populated by js/main.js) -->
+          <div class="dl-count">
+            <span>YOUR DEVICE</span>
+            <b id="cdCompact">READY TO PLAY IN BROWSER</b>
+          </div>
+        </div>
+
+        <div class="share-row" data-reveal>
+          <p>SQUAD KO BULAO — LINK SHARE KARO</p>
+          <button type="button" class="btn btn-ghost js-share-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            SHARE GTA KANPUR WITH FRIENDS
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section faq" id="faq">
+      <div class="container faq-container">
+        <p class="sec-kicker" data-reveal>APPENDIX — QUICK ANSWERS</p>
+        <h2 class="sec-title" data-split>BEFORE YOU <span class="grad-text">DRIVE</span></h2>
+
+        <div class="faq-list">
+          <details class="faq-item" data-reveal open>
+            <summary>Do I need to wait for Google Play or install an APK?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>No. GTA KANPUR runs live directly inside your browser right now. If you want an app icon on your phone, just tap &ldquo;Install as App&rdquo; (or Add to Home Screen in Safari on iPhone) to install it safely as a PWA.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Will it run smoothly on a budget phone or normal laptop?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Yes. The engine launches in Auto Quality mode, caps resolution cleanly, uses lightweight lighting, and gives you Low-Spec 3D and 2D Lite fallback links so devices without a dedicated graphics card stay playable.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>What are the controls on phone vs laptop?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>On phones and tablets, on-screen thumb controls appear automatically (steer left/right, gas, brake, drift, boost, ride swap, horn, radio, camera, sky toggle). On laptops/PCs, use WASD/Arrows, Space to drift, Shift to boost, E to swap rides, H for horn, F for VIP beacon, R for FM radio, C for camera, and T for lighting.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Is my cash and progress saved?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Yes — earned cash, completed missions, top speed, and selected vehicle are saved automatically inside your browser&rsquo;s local storage on your device.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>How much does it cost?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Completely free — ₹0, no login wall, no forced downloads. Just open the link and play.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Is this an official Rockstar or police app?<span class="faq-x"></span></summary>
+            <div class="faq-a"><p>Strictly no. It is an unofficial, fan-made creative web project inspired by Kanpur city life. It is not affiliated with Rockstar Games, Take-Two Interactive, Uttar Pradesh Police, or any public authority.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-wordmark" aria-hidden="true">KANPUR</div>
+
+      <div class="foot-row">
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#game" class="js-anchor" data-target="#game">THE GAME</a>
+          <a href="#kanpur" class="js-anchor" data-target="#kanpur">KANPUR</a>
+          <a href="#media" class="js-anchor" data-target="#media">MEDIA</a>
+          <a href="play.html">PLAY NOW</a>
+          <a href="#faq" class="js-anchor" data-target="#faq">FAQ</a>
+        </nav>
+        <p class="foot-note">MADE IN KANPUR (UP-78) · © MMXXVI</p>
+      </div>
+
+      <p class="disclaimer">
+        GTA KANPUR is an unofficial, fan-made browser project created purely for entertainment and creative learning.
+        It is not affiliated with, sponsored by, endorsed by, or connected to Rockstar Games, Inc., Take-Two Interactive Software, Inc.,
+        Uttar Pradesh Police, or any commercial brand or institution. &ldquo;Grand Theft Auto&rdquo; and related marks are trademarks
+        of their respective owners. All characters, missions, and in-game scenarios are fictional. This site does not require account
+        registration or collect sensitive personal details. Always follow real traffic laws and wear a helmet/seatbelt on the road.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
