@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Play GTA Kanpur — Realistic Open World</title>
+  <meta name="theme-color" content="#08080b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body class="game-body">
+  <div id="gameContainer" class="game-container" aria-label="GTA Kanpur 3D Canvas"></div>
+  <canvas id="fallbackCanvas" class="fallback-canvas" hidden></canvas>
+
+  <!-- Start Overlay -->
+  <div id="startOverlay" class="start-overlay">
+    <div class="start-card">
+      <div class="start-badge">UP-78 &bull; REALISTIC EDITION</div>
+      <h1 class="start-logo">GTA <span>KANPUR</span></h1>
+      <p class="start-sub">Barra Chowk &bull; Govind Nagar &bull; Z Square &bull; Ganga Barrage</p>
+
+      <div class="mode-row">
+        <label class="mode-pill">
+          <span>Quality</span>
+          <select id="qualitySelect">
+            <option value="auto" selected>Auto (Best FPS)</option>
+            <option value="low">Low (Budget Phone)</option>
+            <option value="medium">Medium (Balanced)</option>
+            <option value="high">High (Laptop/PC)</option>
+            <option value="2d">2D Lite (Ultra Safe)</option>
+          </select>
+        </label>
+        <label class="mode-pill">
+          <span>Lighting</span>
+          <select id="timeSelect">
+            <option value="sunset" selected>Sunset Dusk</option>
+            <option value="day">Daylight</option>
+            <option value="night">Night Rain</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="button" id="startBtn" class="start-btn">ENTER KANPUR</button>
+      <p id="loadStatus" class="load-status">Initializing engine...</p>
+      <a href="index.html" class="back-home">&larr; Back to Home Page</a>
+    </div>
+  </div>
+
+  <!-- Live HUD -->
+  <div id="hud" class="hud" hidden>
+    <div class="hud-top">
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="144" height="144"></canvas>
+        <div class="zone-label" id="zoneLabel">Barra 2 / Yadav Market</div>
+      </div>
+
+      <div class="mission-banner" id="missionBanner">
+        <div id="missionTitle">Free Roam &mdash; Drive to a glowing ring</div>
+        <div id="missionSub">Green Garage at Barra 2 clears wanted stars</div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="cash-pill" id="cashHud">&#8377;5,000</div>
+        <div class="stars-pill" id="starsHud" aria-label="Wanted level">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
+        <div class="quick-bar">
+          <button type="button" class="hud-btn" id="btnRide" title="Swap Vehicle (E)">Ride</button>
+          <button type="button" class="hud-btn" id="btnCam" title="Camera (C)">Cam</button>
+          <button type="button" class="hud-btn" id="btnTime" title="Time (T)">Sky</button>
+          <button type="button" class="hud-btn" id="btnRadio" title="Radio (R)">FM</button>
+          <button type="button" class="hud-btn" id="btnHorn" title="Horn (H)">Horn</button>
+          <button type="button" class="hud-btn" id="btnSiren" title="VIP Siren (F)">VIP</button>
+          <button type="button" class="hud-btn" id="btnPause" title="Pause (P)">&#10074;&#10074;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-info">
+      <div class="speed-box">
+        <strong id="speedHud">0</strong>
+        <span>km/h</span>
+      </div>
+      <div class="info-stack">
+        <div id="vehicleHud">UP-78 Black Scorpio SUV</div>
+        <div id="radioHud">FM: Off</div>
+        <div id="engineHud" class="engine-chip">3D WebGL</div>
+      </div>
+    </div>
+
+    <div id="gameToast" class="game-toast" hidden></div>
+
+    <div id="touchControls" class="touch-controls">
+      <div class="touch-left">
+        <button type="button" class="t-btn t-steer" data-control="left" aria-label="Steer Left">&larr;</button>
+        <button type="button" class="t-btn t-steer" data-control="right" aria-label="Steer Right">&rarr;</button>
+      </div>
+      <div class="touch-right">
+        <div class="t-row">
+          <button type="button" class="t-btn t-sm" data-control="drift" aria-label="Drift">DRIFT</button>
+          <button type="button" class="t-btn t-sm t-boost" data-control="boost" aria-label="Nitro Boost">BOOST</button>
+        </div>
+        <div class="t-row">
+          <button type="button" class="t-btn t-pedal t-brake" data-control="down" aria-label="Brake or Reverse">BRK</button>
+          <button type="button" class="t-btn t-pedal t-gas" data-control="up" aria-label="Accelerate">GAS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Modal -->
+  <div id="pauseModal" class="pause-modal" hidden>
+    <div class="pause-card">
+      <h2>Game Paused</h2>
+      <div class="pause-stats" id="pauseStats">Cash: &#8377;5,000 &bull; Missions: 0</div>
+      <div class="pause-controls">
+        <button type="button" id="btnResume" class="start-btn">Resume Game</button>
+        <button type="button" id="btnRestartMission" class="p-btn">Cancel Active Mission</button>
+        <button type="button" id="btnTeleportBarra" class="p-btn">Reset to Barra Chowk</button>
+        <button type="button" id="btnToggleTouch" class="p-btn">Toggle Touch Buttons</button>
+        <button type="button" id="btnClearWanted" class="p-btn">Switch Vehicle</button>
+        <label class="mode-pill full">
+          <span>Graphics Mode</span>
+          <select id="pauseQuality">
+            <option value="auto">Auto</option>
+            <option value="low">Low 3D</option>
+            <option value="medium">Medium 3D</option>
+            <option value="high">High 3D</option>
+            <option value="2d">2D Lite</option>
+          </select>
+        </label>
+        <a href="index.html" class="p-btn link-btn">Exit to Landing Page</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+          onerror="var s=document.createElement('script');s.src='https://unpkg.com/three@0.160.0/build/three.min.js';document.head.appendChild(s);"></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/game.js" defer></script>
+</body>
+</html>
