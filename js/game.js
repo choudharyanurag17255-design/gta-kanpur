@@ -677,6 +677,21 @@
       }
     }
     applySky(timeMode);
+    // Realistic Sky/Sun Reflection (car paint & glass par chamak ke liye)
+if (THREE.PMREMGenerator) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(
+    timeMode === "night" ? 0x0b1120 : timeMode === "day" ? 0x8ec5fc : 0xe07a5f
+  );
+  const sunGlow = new THREE.Mesh(
+    new THREE.SphereGeometry(4, 16, 16),
+    new THREE.MeshBasicMaterial({ color: timeMode === "night" ? 0x60a5fa : 0xfff3c4 })
+  );
+  sunGlow.position.set(10, 12, 8);
+  envScene.add(sunGlow);
+  scene.environment = pmrem.fromScene(envScene).texture;
+}
 
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(780, 780),
       new THREE.MeshStandardMaterial({ color: 0x22262c, roughness: 0.95 }));
@@ -782,6 +797,32 @@
 
     let playerCar = buildVehicleMesh(VEHICLES[state.vehicleIdx], false);
     scene.add(playerCar.group);
+    // Real .glb 3D Car Model Loader
+if (THREE.GLTFLoader) {
+  const gltfLoader = new THREE.GLTFLoader();
+  gltfLoader.load(
+    "assets/models/car.glb",
+    (gltf) => {
+      const realCar = gltf.scene;
+      realCar.scale.set(1.1, 1.1, 1.1);
+      realCar.traverse((obj) => {
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          if (obj.material) obj.material.envMapIntensity = 1.4;
+        }
+      });
+      playerCar.body.visible = false;
+      playerCar.wheels.forEach((w) => (w.visible = false));
+      playerCar.group.add(realCar);
+      toast("Realistic 3D Car Loaded!");
+    },
+    undefined,
+    () => {
+      // Agar car.glb nahi hai to fallback car chalti rahegi
+    }
+  );
+}
     const playerPed = buildPersonMesh(0x0f172a);
     playerPed.group.visible = false; scene.add(playerPed.group);
 
