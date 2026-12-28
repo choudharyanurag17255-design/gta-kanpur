@@ -18,9 +18,9 @@
   <!-- Start Overlay -->
   <div id="startOverlay" class="start-overlay">
     <div class="start-card">
-      <div class="start-badge">UP-78 &bull; REALISTIC EDITION</div>
+      <div class="start-badge">UP-78 &bull; REALISTIC EDITION v3</div>
       <h1 class="start-logo">GTA <span>KANPUR</span></h1>
-      <p class="start-sub">Barra Chowk &bull; Govind Nagar &bull; Z Square &bull; Ganga Barrage</p>
+      <p class="start-sub">On-Foot &bull; Car Hijack &bull; NPCs &bull; UP-112 Chase &bull; Garage</p>
 
       <div class="mode-row">
         <label class="mode-pill">
@@ -58,15 +58,16 @@
       </div>
 
       <div class="mission-banner" id="missionBanner">
-        <div id="missionTitle">Free Roam &mdash; Drive to a glowing ring</div>
-        <div id="missionSub">Green Garage at Barra 2 clears wanted stars</div>
+        <div id="missionTitle">Free Roam &mdash; Drive or walk anywhere</div>
+        <div id="missionSub">E: Enter/Exit Car &bull; Space: Drift/Punch &bull; Green Garage: Repair</div>
       </div>
 
       <div class="hud-stats">
         <div class="cash-pill" id="cashHud">&#8377;5,000</div>
         <div class="stars-pill" id="starsHud" aria-label="Wanted level">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
         <div class="quick-bar">
-          <button type="button" class="hud-btn" id="btnRide" title="Swap Vehicle (E)">Ride</button>
+          <button type="button" class="hud-btn" id="btnEnterExit" title="Enter/Exit Car (E)">Exit</button>
+          <button type="button" class="hud-btn" id="btnRide" title="Swap Vehicle (V)">Ride</button>
           <button type="button" class="hud-btn" id="btnCam" title="Camera (C)">Cam</button>
           <button type="button" class="hud-btn" id="btnTime" title="Time (T)">Sky</button>
           <button type="button" class="hud-btn" id="btnRadio" title="Radio (R)">FM</button>
@@ -80,7 +81,7 @@
     <div class="hud-info">
       <div class="speed-box">
         <strong id="speedHud">0</strong>
-        <span>km/h</span>
+        <span id="speedUnit">km/h</span>
       </div>
       <div class="info-stack">
         <div id="vehicleHud">UP-78 Black Scorpio SUV</div>
@@ -98,12 +99,13 @@
       </div>
       <div class="touch-right">
         <div class="t-row">
-          <button type="button" class="t-btn t-sm" data-control="drift" aria-label="Drift">DRIFT</button>
-          <button type="button" class="t-btn t-sm t-boost" data-control="boost" aria-label="Nitro Boost">BOOST</button>
+          <button type="button" class="t-btn t-sm" id="touchEnterExit" aria-label="Enter or Exit Car">CAR</button>
+          <button type="button" class="t-btn t-sm" data-control="drift" aria-label="Drift or Punch">ACT</button>
+          <button type="button" class="t-btn t-sm t-boost" data-control="boost" aria-label="Nitro or Sprint">BOOST</button>
         </div>
         <div class="t-row">
-          <button type="button" class="t-btn t-pedal t-brake" data-control="down" aria-label="Brake or Reverse">BRK</button>
-          <button type="button" class="t-btn t-pedal t-gas" data-control="up" aria-label="Accelerate">GAS</button>
+          <button type="button" class="t-btn t-pedal t-brake" data-control="down" aria-label="Brake or Back">BRK</button>
+          <button type="button" class="t-btn t-pedal t-gas" data-control="up" aria-label="Accelerate or Walk">GAS</button>
         </div>
       </div>
     </div>
